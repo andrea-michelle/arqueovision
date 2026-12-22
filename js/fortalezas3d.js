@@ -1,5 +1,4 @@
-// ---------- fortalezas en 3d ----------
-// cada recorrido son 4 paradas: la camara va girando alrededor de la fortaleza
+// recorrido 3d, 4 paradas por fortaleza
 const fortalezas3d = {
   omoa: {
     nombre: "Fortaleza de San Fernando de Omoa",
@@ -40,7 +39,7 @@ const fortalezas3d = {
 };
 
 let mapa3d = null;
-let turno = 0;   // sube cada vez que empieza o se detiene un recorrido
+let turno = 0; // para cancelar si tocan otra
 
 function iniciarMapa3d() {
   if (mapa3d) return;
@@ -112,7 +111,7 @@ function vistaGeneral(animar) {
   mapa3d.fitBounds(b, { padding: 120, pitch: 45, bearing: 0, duration: animar ? 3000 : 0 });
 }
 
-// mueve la camara y espera a que termine
+// espera a que la camara termine de moverse
 function mover(opciones, volar) {
   return new Promise(listo => {
     mapa3d.once("moveend", listo);
@@ -140,7 +139,6 @@ async function recorrido(id) {
   pintarElegir(id);
   document.getElementById("fortalezas").scrollIntoView({ behavior: "smooth" });
 
-  // las 4 paradas: llegar, y luego girar alrededor
   const camaras = [
     { center: f.centro, zoom: 16.2, pitch: 55, bearing: f.giro, duration: 5000 },
     { center: f.centro, zoom: 17.2, pitch: 68, bearing: f.giro + 120, duration: 9000 },
@@ -152,7 +150,7 @@ async function recorrido(id) {
     if (mio !== turno) return;
     narrar(f, i);
     const c = camaras[i];
-    if (i > 0) c.easing = t => t;   // giro parejo
+    if (i > 0) c.easing = t => t; // si no se ve a saltos
     await mover(c, i === 0);
   }
   if (mio !== turno) return;
@@ -177,7 +175,7 @@ function detenerRecorrido() {
 
 function recorrerDesdeFicha(id) { recorrido(id); }
 
-// el mapa 3d se carga solo cuando la seccion se ve, para no gastar datos
+// solo carga cuando bajas hasta aqui
 pintarElegir(null);
 new IntersectionObserver((e, obs) => {
   if (e[0].isIntersecting) { iniciarMapa3d(); obs.disconnect(); }
