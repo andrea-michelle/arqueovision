@@ -22,7 +22,7 @@ Un mapa de los edificios históricos de Honduras y su estado. La gente puede rep
 
 Usa HTML, CSS y JavaScript sin frameworks.
 
-- [Leaflet](https://leafletjs.com/) para el mapa normal (base de CARTO y OpenStreetMap)
+- [Leaflet](https://leafletjs.com/) para el mapa normal (base gris de Esri)
 - [MapLibre GL](https://maplibre.org/) para el mapa 3D, con imagen satelital de Esri y relieve de AWS Terrain Tiles
 - La gráfica de grietas está hecha a mano con SVG
 
