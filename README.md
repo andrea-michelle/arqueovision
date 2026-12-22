@@ -1,8 +1,8 @@
-# Patrimonio HN
+# ArqueoVisión
 
 Un mapa de los edificios históricos de Honduras y su estado. La gente puede reportar daños que vea (grietas, humedad, plantas en los muros) y aquí también se ven las inspecciones del robot [Orion](https://github.com/andrea-michelle/orion-robot).
 
-**Página:** https://andrea-michelle.github.io/patrimonio-hn/
+**Página:** https://andrea-michelle.github.io/arqueovision/
 
 ## Qué tiene
 
