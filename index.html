@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Patrimonio HN</title>
+  <title>ArqueoVisión</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -12,11 +12,11 @@
 </head>
 <body>
 
-  <!-- ===== portada ===== -->
+  <!-- portada -->
   <section class="portada">
     <div class="portada-in">
       <div>
-        <div class="marca">Patrimonio HN</div>
+        <div class="marca">ArqueoVisión</div>
         <h1>El estado de los edificios históricos de Honduras, reportado por su gente</h1>
         <p>Un mapa para ver cómo están las iglesias, fortalezas y ciudades antiguas del país, reportar daños cuando los veas y revisar lo que encontró el robot Orion.</p>
         <div class="acciones">
@@ -25,7 +25,7 @@
         </div>
       </div>
 
-      <!-- guacamaya roja, ave nacional -->
+      <!-- guacamaya -->
       <svg class="guacamaya" viewBox="0 0 240 320" role="img" aria-label="Ilustración de una guacamaya roja en una rama">
         <defs>
           <linearGradient id="ala" x1="0" y1="0" x2="0" y2="1">
@@ -65,7 +65,6 @@
   </section>
 
   <main>
-    <!-- ===== numeros ===== -->
     <div class="resumen">
       <div class="dato"><span>Sitios en el mapa</span><b id="n-sitios">0</b></div>
       <div class="dato"><span>Reportes de daños</span><b id="n-reportes">0</b></div>
@@ -73,7 +72,7 @@
       <div class="dato"><span>Departamentos</span><b id="n-deptos">0</b></div>
     </div>
 
-    <!-- ===== mapa ===== -->
+    <!-- mapa -->
     <section class="seccion" id="seccion-mapa">
       <h2>Mapa del patrimonio</h2>
       <p class="sub">Toca un sitio en el mapa o en la lista para ver su historia, los riesgos que suele tener y lo que ha reportado la gente.</p>
@@ -89,7 +88,7 @@
     </section>
 
 
-    <!-- ===== fortalezas en 3d ===== -->
+    <!-- 3d -->
     <section class="seccion" id="fortalezas">
       <h2>Fortalezas en 3D</h2>
       <p class="sub">Toca una fortaleza para hacer el recorrido. La imagen satelital y el relieve del terreno son reales. Los muros no están modelados en 3D, así que se ven como en una foto aérea.</p>
@@ -100,14 +99,13 @@
       </div>
     </section>
 
-    <!-- ===== tarjetas ===== -->
     <section class="seccion">
       <h2>Sitios</h2>
       <p class="sub">12 sitios en 8 departamentos. Las ubicaciones son aproximadas.</p>
       <div class="tarjetas" id="tarjetas"></div>
     </section>
 
-    <!-- ===== orion ===== -->
+    <!-- orion -->
     <section class="seccion" id="orion">
       <h2>Inspecciones de Orion</h2>
       <p class="sub">Sube el reporte que Orion imprime por USB al terminar una inspección y se ven las grietas que encontró.</p>
@@ -129,7 +127,6 @@
       </div>
     </section>
 
-    <!-- ===== por que importa ===== -->
     <section class="seccion">
       <h2>Por qué importa</h2>
       <div class="razones" style="margin-top:24px">
@@ -142,10 +139,10 @@
 
   <footer>
     <span>Hecho por Andrea Michelle · RoboTigers · San Pedro Sula, Honduras</span>
-    <span>Mapa © OpenStreetMap</span>
+    <span>Mapa © Esri y OpenStreetMap</span>
   </footer>
 
-  <!-- ===== ventana para reportar ===== -->
+  <!-- popup reportar -->
   <div class="fondo" id="fondo" onclick="if (event.target === this) cerrarReporte()">
     <div class="ventana" role="dialog" aria-labelledby="titulo-reporte">
       <h3 id="titulo-reporte">Reportar un daño</h3>
