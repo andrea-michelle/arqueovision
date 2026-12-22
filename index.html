@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patrimonio HN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ===== portada ===== -->
+  <section class="portada">
+    <div class="portada-in">
+      <div>
+        <div class="marca">Patrimonio HN</div>
+        <h1>El estado de los edificios históricos de Honduras, reportado por su gente</h1>
+        <p>Un mapa para ver cómo están las iglesias, fortalezas y ciudades antiguas del país, reportar daños cuando los veas y revisar lo que encontró el robot Orion.</p>
+        <div class="acciones">
+          <button class="btn btn-rojo" onclick="abrirReporte()">Reportar un daño</button>
+          <button class="enlace" onclick="irA('orion')">Ver inspecciones de Orion</button>
+        </div>
+      </div>
+
+      <!-- guacamaya roja, ave nacional -->
+      <svg class="guacamaya" viewBox="0 0 240 320" role="img" aria-label="Ilustración de una guacamaya roja en una rama">
+        <defs>
+          <linearGradient id="ala" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2b42c"/>
+            <stop offset=".34" stop-color="#f2b42c"/>
+            <stop offset=".48" stop-color="#3f9a63"/>
+            <stop offset=".6" stop-color="#2a63ad"/>
+            <stop offset="1" stop-color="#1b3f78"/>
+          </linearGradient>
+          <linearGradient id="pecho" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e0312a"/>
+            <stop offset="1" stop-color="#b41f1b"/>
+          </linearGradient>
+        </defs>
+        <path d="M18 214 C30 190 58 190 66 206 C50 214 34 218 18 214Z" fill="#3f8a5b"/>
+        <path d="M200 196 C214 176 236 182 238 196 C224 202 212 202 200 196Z" fill="#3f8a5b"/>
+        <path d="M44 222 C50 238 70 244 80 232 C68 222 56 220 44 222Z" fill="#2f6e48"/>
+        <path d="M118 190 L136 194 L92 318 L76 314Z" fill="#b41f1b"/>
+        <path d="M128 192 L142 196 L112 316 L100 314Z" fill="#2a63ad"/>
+        <path d="M110 190 L122 192 L64 304 L54 298Z" fill="#d93a2c"/>
+        <path d="M8 206 Q120 184 232 190" stroke="#5a3a22" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M112 78 C82 96 84 160 112 196 C132 200 150 188 154 160 C160 120 150 86 132 74Z" fill="url(#pecho)"/>
+        <path d="M104 104 C138 96 164 132 148 198 C122 192 100 158 104 104Z" fill="url(#ala)"/>
+        <path d="M118 150 C128 160 136 176 140 196" stroke="#0e2f5c" stroke-width="2" fill="none" opacity=".45"/>
+        <path d="M110 132 C124 146 134 164 146 192" stroke="#0e2f5c" stroke-width="2" fill="none" opacity=".35"/>
+        <path d="M120 194 l-4 10 M128 196 l0 10 M138 194 l4 10" stroke="#4a4440" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="142" cy="66" r="30" fill="#d62f28"/>
+        <ellipse cx="156" cy="66" rx="15" ry="13" fill="#fbf4ea"/>
+        <path d="M148 60 q4 2 8 0 M148 72 q4 2 8 0" stroke="#e5d2bf" stroke-width="1.5" fill="none"/>
+        <circle cx="157" cy="62" r="5" fill="#f1e3a2"/>
+        <circle cx="157" cy="62" r="3" fill="#1b1714"/>
+        <circle cx="158" cy="61" r="1" fill="#fff"/>
+        <path d="M168 52 C196 52 200 84 182 96 C184 82 178 72 168 74Z" fill="#efe2cf"/>
+        <path d="M168 76 C178 76 182 86 176 98 C170 94 165 86 168 76Z" fill="#2b2620"/>
+      </svg>
+    </div>
+  </section>
+
+  <main>
+    <!-- ===== numeros ===== -->
+    <div class="resumen">
+      <div class="dato"><span>Sitios en el mapa</span><b id="n-sitios">0</b></div>
+      <div class="dato"><span>Reportes de daños</span><b id="n-reportes">0</b></div>
+      <div class="dato"><span>Inspecciones de Orion</span><b id="n-orion">0</b></div>
+      <div class="dato"><span>Departamentos</span><b id="n-deptos">0</b></div>
+    </div>
+
+    <!-- ===== mapa ===== -->
+    <section class="seccion" id="seccion-mapa">
+      <h2>Mapa del patrimonio</h2>
+      <p class="sub">Toca un sitio en el mapa o en la lista para ver su historia, los riesgos que suele tener y lo que ha reportado la gente.</p>
+
+      <div class="filtros" id="filtros"></div>
+
+      <div class="zona-mapa">
+        <div id="mapa"></div>
+        <div class="ficha vacia" id="ficha">
+          <p>Elige un sitio en el mapa</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== fortalezas en 3d ===== -->
+    <section class="seccion" id="fortalezas">
+      <h2>Fortalezas en 3D</h2>
+      <p class="sub">Toca una fortaleza para hacer el recorrido. La imagen satelital y el relieve del terreno son reales. Los muros no están modelados en 3D, así que se ven como en una foto aérea.</p>
+      <div class="zona-3d">
+        <div id="mapa3d"></div>
+        <div class="elegir-3d" id="elegir-3d"></div>
+        <div class="narracion" id="narracion"></div>
+      </div>
+    </section>
+
+    <!-- ===== tarjetas ===== -->
+    <section class="seccion">
+      <h2>Sitios</h2>
+      <p class="sub">12 sitios en 8 departamentos. Las ubicaciones son aproximadas.</p>
+      <div class="tarjetas" id="tarjetas"></div>
+    </section>
+
+    <!-- ===== orion ===== -->
+    <section class="seccion" id="orion">
+      <h2>Inspecciones de Orion</h2>
+      <p class="sub">Sube el reporte que Orion imprime por USB al terminar una inspección y se ven las grietas que encontró.</p>
+
+      <div class="orion-caja">
+        <div class="panel">
+          <label for="orion-sitio">Sitio de la inspección</label>
+          <select id="orion-sitio"></select>
+
+          <label for="orion-archivo">Reporte de Orion (.csv o .txt)</label>
+          <input type="file" id="orion-archivo" accept=".csv,.txt">
+
+          <p class="nota">Si no tienes un reporte a mano, puedes probar con uno de ejemplo</p>
+          <button class="btn btn-quieto btn-chico" onclick="cargarEjemplo()">Usar reporte de ejemplo</button>
+        </div>
+        <div class="panel resultado" id="orion-resultado">
+          <p class="vacio">Aquí aparecen el resumen y la gráfica de las grietas</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== por que importa ===== -->
+    <section class="seccion">
+      <h2>Por qué importa</h2>
+      <div class="razones" style="margin-top:24px">
+        <div class="razon"><h3>Es nuestra historia</h3><p>Estos edificios cuentan cómo era Honduras hace cientos de años. Si se pierden, no se pueden volver a hacer.</p></div>
+        <div class="razon"><h3>Los daños empiezan pequeños</h3><p>Una grieta o una mancha de humedad se arregla fácil si se ve a tiempo. Si nadie la reporta, crece.</p></div>
+        <div class="razon"><h3>Entre todos se ve más</h3><p>Nadie puede revisar todos los sitios del país. Con reportes de la gente y robots como Orion se cubre mucho más.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Hecho por Andrea Michelle · RoboTigers · San Pedro Sula, Honduras</span>
+    <span>Mapa © OpenStreetMap</span>
+  </footer>
+
+  <!-- ===== ventana para reportar ===== -->
+  <div class="fondo" id="fondo" onclick="if (event.target === this) cerrarReporte()">
+    <div class="ventana" role="dialog" aria-labelledby="titulo-reporte">
+      <h3 id="titulo-reporte">Reportar un daño</h3>
+      <p class="nota">Por ahora los reportes se guardan solo en esta página</p>
+
+      <label for="r-sitio">Sitio</label>
+      <select id="r-sitio"></select>
+
+      <label for="r-tipo">Tipo de daño</label>
+      <select id="r-tipo">
+        <option>Grieta</option>
+        <option>Humedad o filtración</option>
+        <option>Pintura o repello caído</option>
+        <option>Plantas o raíces en la estructura</option>
+        <option>Basura o vandalismo</option>
+        <option>Otro</option>
+      </select>
+
+      <label for="r-gravedad">Qué tan grave se ve</label>
+      <select id="r-gravedad">
+        <option>Leve</option>
+        <option>Medio</option>
+        <option>Grave</option>
+      </select>
+
+      <label for="r-texto">Qué viste</label>
+      <textarea id="r-texto" placeholder="Grieta en la pared de la entrada, como de 30 cm"></textarea>
+
+      <div class="fila-btn">
+        <button class="btn btn-quieto" onclick="cerrarReporte()">Cancelar</button>
+        <button class="btn btn-rojo" onclick="guardarReporte()">Enviar reporte</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/mapa.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="js/fortalezas3d.js"></script>
+</body>
+</html>
