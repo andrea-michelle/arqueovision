@@ -105,9 +105,10 @@ function reportesDe(id) {
 
 // ---------- mapa ----------
 const mapa = L.map("mapa", { scrollWheelZoom: false }).setView([14.75, -86.9], 7);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-  maxZoom: 18,
-  attribution: "© OpenStreetMap · © CARTO"
+// carto ya pide api key, uso el gris de esri
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 16,
+  attribution: "Mapa © Esri, HERE, Garmin, OpenStreetMap"
 }).addTo(mapa);
 
 const pines = {};
