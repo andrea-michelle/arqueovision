@@ -1,12 +1,12 @@
-// tipos de sitio y su color
+// colores de cada tipo
 const tipos = {
-  maya:      { nombre: "Maya y precolombino", color: "var(--t-maya)",      hex: "#5f7a4e" },
-  iglesia:   { nombre: "Iglesias coloniales", color: "var(--t-iglesia)",   hex: "#a8743a" },
-  fortaleza: { nombre: "Fortalezas",          color: "var(--t-fortaleza)", hex: "#4a6274" },
-  ciudad:    { nombre: "Ciudades y obras",    color: "var(--t-ciudad)",    hex: "#8f5a3c" }
+  maya: { nombre: "Maya y precolombino", color: "var(--t-maya)", hex: "#5f7a4e" },
+  iglesia: { nombre: "Iglesias coloniales", color: "var(--t-iglesia)", hex: "#a8743a" },
+  fortaleza: { nombre: "Fortalezas", color: "var(--t-fortaleza)", hex: "#4a6274" },
+  ciudad: { nombre: "Ciudades y obras", color: "var(--t-ciudad)", hex: "#8f5a3c" }
 };
 
-// sitios (algunas ubicaciones son aproximadas)
+// sitios, ojo algunas coordenadas no son exactas
 const sitios = [
   {
     id: "comayagua", nombre: "Catedral de Comayagua", depto: "Comayagua", tipo: "iglesia",
@@ -82,14 +82,13 @@ const sitios = [
   }
 ];
 
-// reportes e inspecciones (por ahora solo en memoria)
+// todavia no se guardan, al recargar se borran
 const reportes = [];
 const inspecciones = {};
 
-// en comayagua probamos orion para la wro
+// comayagua = donde probamos orion
 inspecciones["comayagua"] = { wro: true };
 
-// ---------- utilidades ----------
 function escapar(t) {
   return String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
@@ -103,9 +102,9 @@ function reportesDe(id) {
   return reportes.filter(r => r.sitio === id);
 }
 
-// ---------- mapa ----------
+// mapa
 const mapa = L.map("mapa", { scrollWheelZoom: false }).setView([14.75, -86.9], 7);
-// carto ya pide api key, uso el gris de esri
+// carto ya no sirve sin api key, cambie a esri
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
   maxZoom: 16,
   attribution: "Mapa © Esri, HERE, Garmin, OpenStreetMap"
@@ -128,7 +127,6 @@ sitios.forEach(s => {
     .on("click", () => mostrarFicha(s.id));
 });
 
-// ---------- filtros ----------
 let filtro = "todos";
 function pintarFiltros() {
   const opciones = [["todos", "Todos", null], ...Object.entries(tipos).map(([k, t]) => [k, t.nombre, t.color])];
@@ -147,7 +145,7 @@ function cambiarFiltro(k) {
   pintarTarjetas();
 }
 
-// ---------- ficha ----------
+// panel de la derecha cuando tocas un sitio
 let sitioActual = null;
 function mostrarFicha(id) {
   const s = buscarSitio(id);
@@ -194,7 +192,6 @@ function mostrarFicha(id) {
   mapa.setView([s.lat, s.lng], 12);
 }
 
-// ---------- tarjetas ----------
 function pintarTarjetas() {
   document.getElementById("tarjetas").innerHTML = sitios
     .filter(s => filtro === "todos" || s.tipo === filtro)
@@ -211,7 +208,7 @@ function pintarTarjetas() {
     }).join("");
 }
 
-// ---------- numeros ----------
+// los 4 numeritos de arriba
 function pintarNumeros() {
   document.getElementById("n-sitios").textContent = sitios.length;
   document.getElementById("n-reportes").textContent = reportes.length;
@@ -219,7 +216,7 @@ function pintarNumeros() {
   document.getElementById("n-deptos").textContent = new Set(sitios.map(s => s.depto)).size;
 }
 
-// ---------- reportar daño ----------
+// reportes
 function llenarSelect(idSelect, elegido) {
   document.getElementById(idSelect).innerHTML = sitios
     .map(s => `<option value="${s.id}" ${s.id === elegido ? "selected" : ""}>${s.nombre}</option>`).join("");
@@ -249,13 +246,8 @@ function guardarReporte() {
   irA("seccion-mapa");
 }
 
-// ---------- orion: leer el reporte ----------
-// formato de vehiculo.py:
-// === REPORTE DE INSPECCION ===
-// clave,valor
-// --- detalle_activaciones (numero,segundos,distancia_mm) ---
-// 1,12,134
-// === FIN REPORTE ===
+// lee el reporte que imprime vehiculo.py
+// arriba viene clave,valor y despues de los --- cada grieta: numero,segundos,mm
 function leerReporte(texto) {
   const datos = {};
   const grietas = [];
@@ -295,7 +287,7 @@ function mostrarInspeccion(texto, ejemplo) {
   if (sitioActual === id) mostrarFicha(id);
 }
 
-// grafica de barras hecha a mano con svg
+// grafica en svg (sin libreria)
 function grafica(grietas) {
   if (!grietas.length) return `<p class="vacio">Orion no encontró grietas en esta inspección</p>`;
   const W = 560, H = 240, izq = 40, der = 12, arr = 16, abj = 28;
@@ -324,7 +316,7 @@ function grafica(grietas) {
   </svg>`;
 }
 
-// reporte de ejemplo (inventado, solo para probar)
+// datos inventados para probar
 function cargarEjemplo() {
   mostrarInspeccion(`=== REPORTE DE INSPECCION ===
 distancia_motor_izq_grados,4380
@@ -347,7 +339,6 @@ document.getElementById("orion-archivo").addEventListener("change", e => {
   lector.readAsText(archivo);
 });
 
-// ---------- arrancar ----------
 llenarSelect("orion-sitio", "comayagua");
 pintarFiltros();
 pintarTarjetas();
